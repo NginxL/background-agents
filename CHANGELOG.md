@@ -7,12 +7,12 @@ New features, integrations, and notable improvements to Open-Inspect — newest 
 **Agents can trust what agent-browser reports, and find out why a page is slow.** Sandboxes move
 from agent-browser 0.37.0 to 0.45.0. On a real app, 0.37.0 reported "✓ Done" for a dropdown choice
 that never took effect, and for a command given no target at all. 0.45.0 makes the choice and
-refuses an empty target. The agent-browser skill now also shows its console, page-error, network and
-page-speed commands, which record from the moment a page opens. The image also ships Chrome
-DevTools' CLI, `chrome-devtools`, attached to agent-browser's Chrome for what agent-browser can't
-do: explaining why a page is slow, memory snapshots, Lighthouse audits and CSS rules. Its usage
-statistics and its posting of trace URLs to Google, both on by default in the package, are off in
-the sandbox.
+refuses an empty target. The agent-browser skill now also shows its console, page-error and network
+commands, which record from the moment a page opens, and its page-speed command, which reloads the
+page to measure a fresh load. The image also ships Chrome DevTools' CLI, `chrome-devtools`, attached
+to agent-browser's Chrome for what agent-browser can't do: explaining why a page is slow, memory
+snapshots, Lighthouse audits and CSS rules. Its usage statistics and its posting of trace URLs to
+Google, both on by default in the package, are off in the sandbox.
 
 ## November 30, 2026
 

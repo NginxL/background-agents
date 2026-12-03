@@ -22,7 +22,8 @@ Prefer `--json` when you need machine-readable output such as a saved path.
 
 ## Console, Network and Page Speed
 
-`agent-browser` records these from the moment it opens a page: no setup, and no reload.
+`agent-browser` records console messages, errors and network requests from the moment it opens a
+page: no setup, and no reload.
 
 ```bash
 agent-browser console                          # console messages (--json for raw arguments)
@@ -31,11 +32,13 @@ agent-browser network requests --type xhr,fetch --status 4xx   # also --filter <
 agent-browser network request <requestId> --json   # one request in full, response body included
 agent-browser network har start                # record a flow, text response bodies included
 agent-browser network har stop /tmp/flow.har
-agent-browser vitals                           # LCP, CLS, INP, TTFB, FCP of the open page
+agent-browser vitals                           # reloads the page, then LCP, CLS, INP, TTFB, FCP
 ```
 
-Without `--json`, `network request` prints only the URL. A recording of a busy page runs to many
-megabytes: query it with `jq` rather than reading it whole.
+`vitals` measures a fresh load: it reloads the current page (or opens the URL you give it), which
+discards unsaved input and the state you clicked into, so run it last. Without `--json`,
+`network request` prints only the URL. A recording of a busy page runs to many megabytes: query it
+with `jq` rather than reading it whole.
 
 ## Why a Page Is Slow, Memory, Lighthouse and CSS: Chrome DevTools
 
