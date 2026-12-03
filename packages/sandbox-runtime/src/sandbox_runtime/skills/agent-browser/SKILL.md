@@ -20,6 +20,45 @@ agent-browser diff screenshot --baseline /tmp/before.png -o /tmp/diff.png
 
 Prefer `--json` when you need machine-readable output such as a saved path.
 
+## Console, Network and Page Speed
+
+`agent-browser` records these from the moment it opens a page: no setup, and no reload.
+
+```bash
+agent-browser console                          # console messages (--json for raw arguments)
+agent-browser errors                           # uncaught exceptions
+agent-browser network requests --type xhr,fetch --status 4xx   # also --filter <url part>, --method POST
+agent-browser network request <requestId> --json   # one request in full, response body included
+agent-browser network har start                # record a flow, text response bodies included
+agent-browser network har stop /tmp/flow.har
+agent-browser vitals                           # LCP, CLS, INP, TTFB, FCP of the open page
+```
+
+Without `--json`, `network request` prints only the URL. A recording of a busy page runs to many
+megabytes: query it with `jq` rather than reading it whole.
+
+## Why a Page Is Slow, Memory, Lighthouse and CSS: Chrome DevTools
+
+Use `chrome-devtools` (preinstalled) only when the numbers above aren't enough: to see why a page is
+slow, take a memory snapshot, run a Lighthouse audit, or inspect CSS rules. It attaches to
+agent-browser's Chrome and records only what happens after it attaches, so it never shows earlier
+console messages or requests.
+
+```bash
+chrome-devtools start --wsEndpoint="$(agent-browser get cdp-url)" --no-performance-crux
+chrome-devtools list_pages      # your page's id
+chrome-devtools performance_start_trace <page-id> --reload true --autoStop true
+chrome-devtools performance_analyze_insight <page-id> "NAVIGATION_0" "LCPBreakdown"
+chrome-devtools stop            # detaches; agent-browser's Chrome stays open
+```
+
+Always `start` it as above first. Here it can only attach: it has no Chrome of its own, so its
+guide's advice to skip `start` ends in an error. That guide covers memory snapshots, Lighthouse and
+CSS rules:
+`/opt/openinspect/tools/node_modules/chrome-devtools-mcp/skills/chrome-devtools-cli/SKILL.md`. It
+sends nothing to Google here: usage statistics are off in `~/.config/cd4a/config.json`, and
+`--no-performance-crux` keeps trace URLs from Google's field-data service.
+
 ## Uploading Screenshots
 
 Screenshots only appear in the Open-Inspect session after upload.
