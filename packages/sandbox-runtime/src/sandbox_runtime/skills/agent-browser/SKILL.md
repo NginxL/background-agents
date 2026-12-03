@@ -50,14 +50,16 @@ console messages or requests.
 ```bash
 chrome-devtools start --wsEndpoint="$(agent-browser get cdp-url)" --no-performance-crux
 chrome-devtools list_pages      # your page's id
-chrome-devtools performance_start_trace <page-id> --reload true --autoStop true
-chrome-devtools performance_analyze_insight <page-id> "NAVIGATION_0" "LCPBreakdown"
+chrome-devtools performance_start_trace <page-id> --reload true --autoStop true   # reloads the page
+chrome-devtools performance_analyze_insight <page-id> <insight-set-id> <insight>  # e.g. NAVIGATION_0 LCPBreakdown
 chrome-devtools stop            # detaches; agent-browser's Chrome stays open
 ```
 
-Always `start` it as above first. Here it can only attach: it has no Chrome of its own, so its
-guide's advice to skip `start` ends in an error. That guide covers memory snapshots, Lighthouse and
-CSS rules:
+Like `vitals`, the trace reloads the page, so unsaved input is lost. It prints the insight set ids
+and the insights available in each: pass those to `performance_analyze_insight` rather than the
+example values. Always `start` it as above first. Here it can only attach: it has no Chrome of its
+own, so its guide's advice to skip `start` ends in an error. That guide covers memory snapshots,
+Lighthouse and CSS rules:
 `/opt/openinspect/tools/node_modules/chrome-devtools-mcp/skills/chrome-devtools-cli/SKILL.md`. It
 sends nothing to Google here: usage statistics are off in `~/.config/cd4a/config.json`, and
 `--no-performance-crux` keeps trace URLs from Google's field-data service.
