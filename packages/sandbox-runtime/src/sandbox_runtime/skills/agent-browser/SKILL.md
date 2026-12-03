@@ -55,14 +55,14 @@ chrome-devtools performance_analyze_insight <page-id> <insight-set-id> <insight>
 chrome-devtools stop            # detaches; agent-browser's Chrome stays open
 ```
 
-Anything that reloads or navigates the page loses unsaved input: `vitals`, the trace with
-`--reload true`, `lighthouse_audit --mode navigation` and `navigate_page`. To look at the page as it
-is, use `lighthouse_audit --mode snapshot`, or start the trace with `--reload false`, act on the
-page, then run `performance_stop_trace <page-id>`. The trace prints the insight set ids and the
-insights available in each: pass those to `performance_analyze_insight` rather than the example
-values. Always `start` it as above first. Here it can only attach: it has no Chrome of its own, so
-its guide's advice to skip `start` ends in an error. That guide covers memory snapshots, Lighthouse
-and CSS rules:
+Anything that reloads or navigates the page loses unsaved input: `vitals`, `navigate_page`, the
+trace unless started with `--reload false`, and `lighthouse_audit` unless given `--mode snapshot`
+(both reload by default). To look at the page as it is, use `lighthouse_audit --mode snapshot`, or
+start the trace with `--reload false --autoStop false`, act on the page, then run
+`performance_stop_trace <page-id>`. The trace prints the insight set ids and the insights available
+in each: pass those to `performance_analyze_insight` rather than the example values. Always `start`
+it as above first. Here it can only attach: it has no Chrome of its own, so its guide's advice to
+skip `start` ends in an error. That guide covers memory snapshots, Lighthouse and CSS rules:
 `/opt/openinspect/tools/node_modules/chrome-devtools-mcp/skills/chrome-devtools-cli/SKILL.md`. It
 sends nothing to Google here: usage statistics are off in `~/.config/cd4a/config.json`, and
 `--no-performance-crux` keeps trace URLs from Google's field-data service.
