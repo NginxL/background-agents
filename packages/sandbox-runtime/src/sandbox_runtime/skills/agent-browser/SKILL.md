@@ -57,8 +57,9 @@ chrome-devtools stop            # detaches; agent-browser's Chrome stays open
 
 Anything that reloads or navigates the page loses unsaved input: `vitals`, `navigate_page`, the
 trace unless started with `--reload false`, and `lighthouse_audit` unless given `--mode snapshot`
-(both reload by default). To look at the page as it is, use `lighthouse_audit --mode snapshot`, or
-start the trace with `--reload false --autoStop false`, act on the page, then run
+(both reload by default). To look at the page as it is, use
+`lighthouse_audit <page-id> --mode snapshot`, or run
+`performance_start_trace <page-id> --reload false --autoStop false`, act on the page, then run
 `performance_stop_trace <page-id>`. The trace prints the insight set ids and the insights available
 in each: pass those to `performance_analyze_insight` rather than the example values. Always `start`
 it as above first. Here it can only attach: it has no Chrome of its own, so its guide's advice to
